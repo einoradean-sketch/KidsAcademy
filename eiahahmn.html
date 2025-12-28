@@ -1,0 +1,568 @@
+Copy code
+Html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كيدز أكاديمي | Kids Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent:#2563eb;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#d9e2ec;
+      --highlight:#4a90e2;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family:'Cairo', sans-serif;
+      background: linear-gradient(to bottom, #c0d6e4, #d9e2ec);
+      color:#111;
+    }
+
+    header{
+      background: linear-gradient(90deg,#0ea5a4 0%, #2563eb 100%);
+      color:#fff;
+      padding:20px 40px;
+      border-bottom-left-radius: 25px;
+      border-bottom-right-radius: 25px;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo{
+      width:120px;height:120px;border-radius:50%;border:2px solid #fff;object-fit:cover;
+    }
+
+    nav{
+      background-color:#7f8c8d;
+      display:flex;
+      justify-content:center;
+      padding:12px 0;
+    }
+    nav a{
+      margin:0 20px;color:white;text-decoration:none;font-weight:700;font-size:1.2em;
+    }
+
+    main{padding:40px 20px;text-align:center;}
+    .card{
+      background:white;
+      padding:18px;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.1);
+      margin-bottom:25px;
+    }
+
+    .services{
+      display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:12px;
+    }
+
+    .service{
+      flex:1 1 calc(50% - 12px);
+      background:#f1f5f9;
+      padding:16px;
+      border-radius:12px;
+      font-size:1.5em;
+      font-weight:bold;
+      text-decoration:none;
+      color:#111;
+      text-align:center;
+      transition:0.3s;
+      cursor:pointer;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+      gap:12px;margin-top:15px;
+    }
+    .gallery img{
+      width:100%;height:150px;object-fit:cover;border-radius:12px;
+    }
+
+    .btn{
+      background:linear-gradient(to right,#4a90e2,#6fb1fc);
+      padding:12px 20px;border-radius:16px;color:#fff;
+      text-decoration:none;font-weight:bold;cursor:pointer;
+      display:inline-block;margin-top:10px;
+      border:none;
+      transition:0.3s;
+    }
+    .btn:hover{opacity:0.9;}
+
+    .modal{
+      display:none;
+      position:fixed;
+      top:0;left:0;
+      width:100%;height:100%;
+      background:rgba(0,0,0,0.4);
+      justify-content:center;
+      align-items:center;
+      z-index:2000;
+    }
+    .modal-content{
+      background:white;
+      width:300px;
+      padding:20px;
+      border-radius:15px;
+      text-align:center;
+      box-shadow:0 5px 20px rgba(0,0,0,0.3);
+      position:relative;
+    }
+    .close{
+      position:absolute;
+      top:10px;left:10px;
+      font-size:22px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    #activityDescription, #bookingFormContainer{
+      display:none;
+      margin-top:20px;
+    }
+    #bookingFormContainer input, #bookingFormContainer select{
+      width:90%;
+      padding:10px;
+      margin:8px 0;
+      border:1px solid #ccc;
+      border-radius:10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- الهيدر -->
+  <header>
+    <div style="display:flex;align-items:center;gap:25px;">
+      <img src="images/Ert.jpg" class="logo" style="width:250px; height:250px;">
+      <div>
+        <h1>كيدز أكاديمي</h1>
+        <p>تعليم — تدريب — تنمية مهارات الأطفال</p>
+      </div>
+    </div>
+  </header>
+{<!-- القائمة -->
+<nav>
+  <a href="#" id="homeBtn">من نحن</a>
+  <a href="#" id="openContact">اتصل بنا</a>
+</nav>
+
+<!-- مودال الرئيسة -->
+<div id="messageModal" style="
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+">
+  <div style="
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    max-width:400px;
+    margin:auto;
+    position:relative;
+  ">
+    <span id="closeMessageModal" style="
+      position:absolute;
+      top:10px;
+      right:15px;
+      font-size:22px;
+      cursor:pointer;
+      font-weight:bold;
+    ">&times;</span>
+   <p style="font-size:16px; color:#2563eb; line-height:1.8;">
+شركة كيدز اكاديمي >شركة كيدز اكاديمي 
+يعتبر المشروع من المشروعات الحديثة الهامة التي تفيد المجتمع وفي ظل التقدم التكنولوجي الحديث، فكان لابد أن نفكر في كيفية استغلال هذه التكنولوجيا بشكل فعال داخل المجتمع ومن هنا جاء التفكير في إنشاء شركة تدريب خاصة بالأطفال سواء كانت هذه الشركة متخصص في مجال الحاسب الآلي أو في مجال التنمية البشرية فكلها مجالات تعود علي المجتمع بالنفع وكل منا يبحث عن التدريب الجيد لكي يتدرب به و يكون مواكب لهذا التطور الذي يشهده العالم ولكي يحصل علي فرصة جيدة لأن السوق يتطلب ذو الخبرات والمهارات العالية .
+مشروع كيدز أكاديمي مشروع تدريب وتنمية مهارات ، يقدم خدمة التعليم التكميلي تركز من خلال التدريب على تقديم برامج متعددة المناهج. 
+كما انه يدعم المؤسسات الحكومية والخاصة بتعليم الأطفال لأجل تعزيز أدائها وتطويره، وذلك من خلال تقديم برامج تدريبية متميزة واستشارات </p>
+  </div>
+</div>
+
+<!-- مودال اتصل بنا -->
+<div id="contactModal" style="
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+">
+  <div style="
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    max-width:400px;
+    margin:auto;
+    position:relative;
+  ">
+    <span id="closeContactModal" style="
+      position:absolute;
+      top:10px;
+      right:15px;
+      font-size:22px;
+      cursor:pointer;
+      font-weight:bold;
+    ">&times;</span>
+
+    <h2 style="color:#2563eb;">📞 تواصل معنا</h2>
+
+    <p style="font-size:16px;">واتساب: 
+      <a href="https://wa.me/218927487542" target="_blank" style="text-decoration:none;">+218 927487542</a>
+    </p>
+
+    <p style="font-size:16px;">البريد الإلكتروني: 
+      <a href="mailto:ehabhabe1@gmail.com" style="text-decoration:none;">ehabhabe1@gmail.com</a>
+    </p>
+
+    <p style="margin-top:15px; font-size:16px;">صفحاتنا على وسائل التواصل:</p>
+    <div style="display:flex; justify-content:center; gap:12px; margin-top:10px;">
+      <a href="https://www.facebook.com/share/1G1xHDcSEV/" target="_blank" class="social-icon">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Facebook_icon.svg" width="24">
+      </a>
+      <a href="YOUR_INSTAGRAM_LINK" target="_blank" class="social-icon">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" width="24">
+      </a>
+      <a href="https://wa.me/218927487542" target="_blank" class="social-icon">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="24">
+      </a>
+      <a href="YOUR_TIKTOK_LINK" target="_blank" class="social-icon">
+        <img src="https://upload.wikimedia.org/wikipedia/en/0/0a/TikTok_logo.svg" width="24">
+      </a>
+      <a href="YOUR_YOUTUBE_LINK" target="_blank" class="social-icon">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" width="24">
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* تأثير Hover على الأيقونات */
+  .social-icon img {
+    transition: transform 0.3s, filter 0.3s;
+    cursor: pointer;
+  }
+
+  .social-icon img:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.2);
+  }
+</style>
+
+<script>
+  // عرض مودال الرئيسة
+  document.getElementById('homeBtn').addEventListener('click', function(event){
+    event.preventDefault();
+    document.getElementById('messageModal').style.display = "flex";
+  });
+
+  // عرض مودال اتصل بنا
+  document.getElementById("openContact").addEventListener('click', function(event){
+    event.preventDefault();
+    document.getElementById("contactModal").style.display = "flex";
+  });
+
+  // إغلاق المودالات عند الضغط على ×
+  document.getElementById('closeMessageModal').addEventListener('click', function() {
+    document.getElementById('messageModal').style.display = "none";
+  });
+
+  document.getElementById('closeContactModal').addEventListener('click', function() {
+    document.getElementById('contactModal').style.display = "none";
+  });
+
+  // غلق المودالات عند الضغط خارج المحتوى
+  window.addEventListener('click', function(event){
+    if(event.target === document.getElementById('messageModal')){
+      document.getElementById('messageModal').style.display = "none";
+    }
+    if(event.target === document.getElementById('contactModal')){
+      document.getElementById('contactModal').style.display = "none";
+    }
+  });
+</script>
+</script><main>
+    <!-- خدمات المركز -->
+    <section class="card">
+      <p>مركز تدريب للأطفال من 5 إلى 16 سنة</p>
+      <h3>خدماتنا</h3>
+      <div class="services">
+        <a class="service" href="math.html">🧮 مهارات الرياضيات</a>
+        <a class="service" href="programming.html">🤖 البرمجة والروبوت</a>
+        <a class="service" href="english.html">🗣️ اللغة الإنجليزية</a>
+        <a class="service" href="D1.htm">📖 اللغة العربية</a>
+        <a class="service" href="D2.htm">🎨 ورش فنية</a>
+        <a class="service" href="all.htm">📌 نظام بكس للتواصل</a>
+      </div>
+    </section>
+
+    <!-- حجز تدريب الأطفال -->
+    <section id="child-booking" style="background:#fef7ff; padding:40px 20px; border-radius:20px; margin:50px auto; max-width:900px;">
+      <h2 style="text-align:center; color:#8c4bff; font-size:32px; margin-bottom:10px;">
+        🧒✨ حجز تدريب الأطفال
+      </h2>
+      <form style="display:grid; gap:20px; max-width:700px; margin:0 auto;">
+        <input type="text" placeholder="👶 اسم الطفل">
+        <input type="number" min="3" max="16" placeholder="🎂 العمر">
+        <input type="text" placeholder="📞 رقم ولي الأمر">
+        <select>
+          <option>اللغة العربية</option>
+          <option>اللغة الإنجليزية</option>
+          <option>مهارات الرياضيات</option>
+          <option>الروبوت والبرمجة</option>
+          <option>الورش الفنية </option>
+          <option>نظام بكس </option>
+        </select>
+        <button type="submit" class="btn">🚀 تأكيد الحجز</button>
+      </form>
+    </section>
+
+    <!-- تدريب المدربين -->
+    <section class="card">
+      <h2>تدريب مدربين في المجالات الخاصة بالاطفال</h2>
+      <div class="services">
+        <a class="service" onclick="showField('arabic')">📘 اللغات</a>
+        <a class="service" onclick="showField('math')">🔢 الرياضيات والحساب الذهني</a>
+        <a class="service" onclick="showField('cognitive')">🧠 التدريب المعرفي</a>
+        <a class="service" onclick="showField('behavior')">✨ تعديل السلوك</a>
+        <a class="service" onclick="showField('robot')">TOT اعداد مدربين</a>
+      </div>
+
+      <div id="activityDescription">
+        <h2 id="activityTitle"></h2>
+        <p id="activityText"></p>
+        <button class="btn" id="openBooking">💰 حجز الآن</button>
+      </div>
+
+      <div id="bookingFormContainer">
+        <h2>نموذج الحجز</h2>
+        <input type="text" id="name" placeholder="الاسم الكامل" required>
+        <input type="number" id="age" placeholder="العمر" required>
+        <input type="tel" id="phone" placeholder="رقم الهاتف" required>
+        <select id="fieldSelect" required>
+          <option value="">اختر المجال</option>
+          <option value="arabic">📘 اللغات</option>
+          <option value="math">🔢 الرياضيات والحساب الذهني</option>
+          <option value="cognitive">🧠 التدريب المعرفي</option>
+          <option value="behavior">✨ تعديل السلوك</option>
+          <option value="robot">🧑‍🏫 TOTعداد مدربين</option>
+        </select>
+        <button id="sendBooking" class="btn">إرسال الطلب</button>
+      </div>
+    </section>
+
+    <!-- معرض الصور -->
+    <section class="card">
+      <h2>صور التدريبات</h2>
+      <div class="gallery">
+        <img src="images/kk.png">
+        <img src="images/jj.png">
+        <img src="images/nn.png">
+        <img src="images/mm.png">
+        <img src="images/bb.png">
+        <img src="images/pp.png">
+        <img src="images/cc.jpg">
+        <img src="images/٩٩.jpg">
+        <img src="images/QQ.jpg">
+        <img src="images/hh.jpg">
+        <img src="images/xx.jpg">
+        <img src="images/٤٤.jpg">
+      </div>
+    </section>
+
+    <!-- الأسعار -->
+    <section id="prices" style="padding:40px 20px; text-align:center;">
+      <button onclick="togglePrices()" class="btn">💰 عرض الأسعار</button>
+      <div id="priceBox" style="display:none; margin-top:25px; background:#fff4ec; padding:25px; border-radius:20px; max-width:700px; margin:auto; border:2px solid #ffb590;">
+        <h3 style="color:#ff7a59; font-size:26px; margin-bottom:20px;">💵 أسعار برامج الاطفال</h3>
+        <ul style="list-style:none; padding:0; font-size:20px; color:#444; line-height:2.2;">
+          <li>📘 اللغة العربية: <strong>120 دينار / شهر</strong></li>
+          <li>📗 اللغة الإنجليزية: <strong>150 دينار / شهر</strong></li>
+          <li>🧮 الرياضيات: <strong>120 دينار / شهر</strong></li>
+          <li>🤖 الروبوت والبرمجة: <strong>200 دينار / شهر</strong></li>
+          <li>🎨 الورش الفنية: <strong>100 دينار / شهر</strong></li>
+          <li>🧩 نظام بكس للأطفال: <strong>180 دينار / شهر</strong></li>
+        </ul>
+      </div>
+    </section>
+<!-- زر عرض الفيديو -->
+<!-- زر عرض الفيديو -->
+<!-- زر عرض الفيديو -->
+<section style="text-align:center; margin:40px 0;">
+  <button class="btn" id="openVideo">🎬 مشاهدة فيديو تعريفي</button>
+</section>
+
+<!-- مودال الفيديو -->
+<div id="videoModal" style="
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+  z-index:3000;
+">
+  <div style="
+    background:#fff;
+    padding:10px;
+    border-radius:12px;
+    max-width:90%;
+    width:600px;
+    position:relative;
+  ">
+    <span id="closeVideo" style="
+      position:absolute;
+      top:10px;
+      left:10px;
+      font-size:24px;
+      cursor:pointer;
+      font-weight:bold;
+    ">&times;</span>
+
+    <video id="localVideo" controls style="width:100%; border-radius:12px;">
+      <source src="videos/video.mp4" type="video/mp4">
+      المتصفح لا يدعم عرض الفيديو.
+    </video>
+
+  </div>
+</div>
+
+<script>
+  document.getElementById("openVideo").onclick = function(){
+    document.getElementById("videoModal").style.display = "flex";
+  };
+
+  document.getElementById("closeVideo").onclick = function(){
+    document.getElementById("videoModal").style.display = "none";
+    document.getElementById("localVideo").pause();
+  };
+</script>
+  </main>
+
+  <!-- مودال الاتصال -->
+  <div class="modal" id="contactModal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+      <h2>معلومات الاتصال</h2>
+      <p>📍 سبها — ليبيا</p>
+
+      <p style="display:flex; align-items:center; gap:8px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="22" height="22">
+        <a href="https://wa.me/218927487542" target="_blank" style="text-decoration:none;">+218 927487542</a>
+      </p>
+
+      <p style="display:flex; align-items:center; gap:8px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="22" height="22">
+        <a href="https://wa.me/218917261858" target="_blank" style="text-decoration:none;">+218 917261858</a>
+      </p>
+
+      <p><a href="mailto:ehabhabe1@gmail.com">✉ ehabhabe1@gmail.com</a></p>
+      <p style="display:flex; align-items:center; gap:8px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Facebook_icon.svg" width="22" height="22">
+        <a href="YOUR_FACEBOOK_LINK" target="_blank" style="text-decoration:none;">صفحتي على فيسبوك</a>
+      </p>
+      <p style="display:flex; align-items:center; gap:8px;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" width="28">
+        <a href="YOUR_YOUTUBE_LINK" target="_blank" style="text-decoration:none;">قناتي على يوتيوب</a>
+      </p>
+      <p style="display:flex; align-items:center; gap:8px;">
+        <img src="https://upload.wikimedia.org/wikipedia/en/0/0a/TikTok_logo.svg" width="22">
+        <a href="YOUR_TIKTOK_LINK" target="_blank" style="text-decoration:none;">صفحتي على تيك توك</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const fields = {
+      arabic: { title: "📘 تدريب اللغة العربية", text: "برنامج متكامل لتعليم القراءة والكتابة وقواعد اللغة." },
+      math: { title: "🔢 تدريب الرياضيات", text: "تعليم العمليات الحسابية والمهارات الذهنية للأطفال." },
+      cognitive: { title: "🧠 التدريب المعرفي", text: "تنمية الانتباه والذاكرة والتمييز البصري والسمعي." },
+      behavior: { title: "✨ تعديل السلوك", text: "استراتيجيات تعديل السلوك للأطفال باستخدام التعزيز." },
+      robot: { title: "🤖 الروبوت والبرمجة", text: "تعليم مبادئ البرمجة وبناء الروبوت للأطفال." }
+    };
+
+    function showField(key){
+      document.getElementById("activityTitle").innerText = fields[key].title;
+      document.getElementById("activityText").innerText = fields[key].text;
+      document.getElementById("activityDescription").style.display = "block";
+      document.getElementById("fieldSelect").value = key;
+      window.scrollTo({ top: document.getElementById('activityDescription').offsetTop - 80, behavior:"smooth" });
+    }
+
+    document.getElementById('openBooking').onclick = function(){
+      document.getElementById('bookingFormContainer').style.display = 'block';
+    };
+
+    document.getElementById('sendBooking').onclick = function(){
+      const name = document.getElementById('name').value.trim();
+      const age = document.getElementById('age').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const field = document.getElementById('fieldSelect').value;
+      if(!name || !age || !phone || !field){
+        alert("الرجاء تعبئة جميع البيانات");
+        return;
+      }
+      const message = `طلب حجز:\nالاسم: ${name}\nالعمر: ${age}\nالهاتف: ${phone}\nالمجال: ${fields[field].title}`;
+      window.open(`https://wa.me/218927487542?text=${encodeURIComponent(message)}`);
+      alert("تم إرسال طلبك بنجاح");
+      document.getElementById('bookingFormContainer').style.display = 'none';
+      document.getElementById('openBooking').style.display = 'none';
+    };
+
+    // مودال الاتصال
+    document.getElementById("openContact").onclick = function(){ document.getElementById("contactModal").style.display = "flex"; };
+    document.getElementById("closeModal").onclick = function(){ document.getElementById("contactModal").style.display = "none"; };
+
+    // زر الأسعار
+    function togglePrices() {
+      const box = document.getElementById("priceBox");
+      box.style.display = (box.style.display === "none" || box.style.display === "") ? "block" : "none";
+    }
+  </script>
+
+    <script>
+  const videoModal = document.getElementById("videoModal");
+  const localVideo = document.getElementById("localVideo");
+
+  document.getElementById("openVideo").onclick = function () {
+    videoModal.style.display = "flex";
+    localVideo.play();
+  };
+
+  document.getElementById("closeVideo").onclick = function () {
+    videoModal.style.display = "none";
+    localVideo.pause();
+    localVideo.currentTime = 0;
+  };
+
+  // إغلاق المودال عند الضغط خارج الفيديو
+  window.onclick = function(e){
+    if(e.target === videoModal){
+      videoModal.style.display = "none";
+      localVideo.pause();
+      localVideo.currentTime = 0;
+    }
+  };
+</script>
+
+</body>
